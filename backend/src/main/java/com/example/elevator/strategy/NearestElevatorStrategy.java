@@ -34,11 +34,9 @@ public class NearestElevatorStrategy
         }
 
         if (elevator.getDirection() == Direction.UP) {
-            return request.direction() == Direction.UP
-                    && request.floor() > elevator.getCurrentFloor();
+            return request.floor() > elevator.getCurrentFloor();
         }
 
-        return request.direction() == Direction.DOWN
-                && request.floor() < elevator.getCurrentFloor();
+        return request.floor() < elevator.getCurrentFloor();
     }
 }
